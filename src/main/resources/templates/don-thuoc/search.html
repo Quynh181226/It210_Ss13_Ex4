@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Tim kiem don thuoc</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+<div class="container">
+    <div th:replace="~{layout :: navbar('search')}"></div>
+
+    <h1>Tim kiem don thuoc theo ma benh nhan</h1>
+
+    <form th:action="@{/don-thuoc/search}" method="get" class="search-bar">
+        <input type="text" name="maBenhNhan" placeholder="Nhap ma benh nhan" th:value="${keyword}">
+        <button class="btn" type="submit">Tim kiem</button>
+    </form>
+
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Ma benh nhan</th>
+            <th>Ho ten</th>
+            <th>Thuoc</th>
+            <th>So luong</th>
+            <th>Ngay ke</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(searchResults)}">
+            <td colspan="6" class="empty">Khong tim thay don thuoc phu hop.</td>
+        </tr>
+        <tr th:each="item : ${searchResults}">
+            <td th:text="${item.id}"></td>
+            <td th:text="${item.benhNhan.maBenhNhan}"></td>
+            <td th:text="${item.benhNhan.hoTen}"></td>
+            <td th:text="${item.thuoc.tenThuoc}"></td>
+            <td th:text="${item.soLuong}"></td>
+            <td th:text="${item.ngayKe}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
